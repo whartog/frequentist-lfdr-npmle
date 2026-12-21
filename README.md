@@ -104,8 +104,7 @@ logistic classifier in a cubic truncated-power spline basis with three
 equally spaced interior knots. Cap all scores at max(synthetic null scores)
 both when training and when predicting. This is more restrictive than simply
 removing knots beyond the synthetic maximum; estimated C is constant there.
-Replicate-level estimated lfdr values are not capped to 1. The plot axis
-stops at 1.05, as in the historical images.
+Replicate-level estimated lfdr values are not capped to 1.
 
 The green curve called "True lfdr" in the archived plots is an **oracle
 approximation**: compute the Bayesian null probability under the known
