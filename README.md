@@ -1,11 +1,11 @@
 # Reproduction of four NPMLE LFDR figures
 
-This package reconstructs the computational procedure for the four figures
-supplied on December 21, 2026. It contains a single Python script, the two
-historical firm-level input tables, archived numeric/PNG references, and
-newly computed outputs and verification logs. It is not the original
-interactive Python execution history. The computations do not depend on
-the reference results except to print numerical verification differences.
+This repository contains Python code and firm-level data for reproducing
+the empirical and simulation results for nonparametric maximum likelihood
+empirical Bayes local false discovery rate estimation. The empirical
+analysis uses data from Kline et al. (2022), while the simulation analysis
+uses a fitted conditional prior that captures dependence between the
+underlying parameters and observation standard errors.
 
 ## Run
 
@@ -118,29 +118,4 @@ score within each replication. Grid: 121 points from 0 to 7 (PM) or 0 to 0.95
 (Efron). Aggregate means, medians and 5%/95% quantiles across available
 replicates; plot where at least 200 of 1000 curves are available.
 Blue ribbon = estimated 5%–95%; orange ribbon = oracle 5%–95%.
-The original capped Efron image did not have a y=x reference, so it is not
-added here. The cap is a numerical stabilization, not a proof of calibration.
-
-## Verification and provenance
-
-The archived original numerical tables and images are retained under
-`reference/`. They are used only for reference comparisons, never as
-simulation outcomes or as fitted parameters for the recomputation. The
-earlier combined archive's October reconstruction contained the simulation
-seed and core routines. The Figure 1 mathematics was reconstructed using
-the original run summary and grid, with the seed verified against both
-score curves. The simulation fit and RNG were separately verified against
-the original saved replication 17 (the pathological uncapped PM replication).
-The code refits the conditional model with CV, not hard-coded fitted
-coefficients. See the verification logs for the comparisons.
-
-Python package versions tested are recorded in requirements.txt. Different
-SciPy optimizers, BLAS builds, and plotting libraries can change low-order
-digits and image rendering. No claim is made of bitwise identical PNGs.
-
-Full verification: both real-data figures were recomputed (maximum estimated
-lfdr absolute error < 1e-8). All 1000 simulation replications were rerun,
-including the CV fit. The aggregation tables match archived estimates to
-about 2.3e-16 maximum absolute error, oracle curves/ribbons to about 1.3e-13,
-and contributing replication counts match exactly. Minor plot formatting
-differences are intentional reconstruction choices.
+The cap is a numerical stabilization, not a proof of calibration.
